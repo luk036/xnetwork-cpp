@@ -10,10 +10,16 @@ This is a C++ graph library inspired by Python's NetworkX. The project uses CMak
 
 ### Full Build (xmake)
 ```bash
-xmake f -y -m release
-xmake build -y
-xmake test -y
+xmake f -m release -y              # configure
+xmake -y                          # build library + tests
+xmake test -v                     # run the doctest suite
+xmake f -m release -y --tests=n   # configure without tests
+xmake f -m release -y --native=y  # tune release builds for the host CPU
+xmake install -o staging          # install headers, library, CMake package files
 ```
+
+`xmake.lua` expects `py2cpp` as a sibling directory (`../py2cpp`), and `--native=y`
+is off by default so that artifacts stay portable.
 
 ### Full Build (CMake)
 ```bash

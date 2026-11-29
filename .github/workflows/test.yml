@@ -1,0 +1,41 @@
+name: Test w/ XMake
+
+on:
+  push:
+    branches: [master, main, dev]
+  pull_request:
+    branches: [master, main, dev]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macOS-latest]
+        version: [latest]
+
+    runs-on: ${{ matrix.os }}
+
+    defaults:
+      run:
+        # The project expects its sibling checkouts one directory up.
+        working-directory: repo
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - name: Checkout py2cpp
+        uses: actions/checkout@v4
+        with:
+          repository: luk036/py2cpp
+          path: py2cpp
+      - uses: xmake-io/github-action-setup-xmake@v1.2.5
+        with:
+          xmake-version: ${{ matrix.version }}
+      - name: Configure
+        run: xmake f -m release -y
+      - name: Build
+        run: xmake -y
+      - name: Run tests
+        run: xmake test -v
