@@ -89,7 +89,7 @@ namespace detail {
         const auto n = dual.size();
         std::vector<int> dist(n, INF);
         std::vector<int> prev(n, -1);
-        dist[src] = 0;
+        dist[static_cast<size_t>(src)] = 0;
 
         using P = std::pair<int, int>;
         std::priority_queue<P, std::vector<P>, std::greater<>> pq;
@@ -98,12 +98,13 @@ namespace detail {
         while (!pq.empty()) {
             auto [d, u] = pq.top();
             pq.pop();
-            if (d != dist[u]) continue;
-            for (const auto& e : dual[u]) {
-                if (dist[e.neighbor] > d + e.weight) {
-                    dist[e.neighbor] = d + e.weight;
-                    prev[e.neighbor] = u;
-                    pq.push({dist[e.neighbor], e.neighbor});
+            if (d != dist[static_cast<size_t>(u)]) continue;
+            for (const auto& e : dual[static_cast<size_t>(u)]) {
+                const auto neighbor = static_cast<size_t>(e.neighbor);
+                if (dist[neighbor] > d + e.weight) {
+                    dist[neighbor] = d + e.weight;
+                    prev[neighbor] = u;
+                    pq.push({dist[neighbor], e.neighbor});
                 }
             }
         }
