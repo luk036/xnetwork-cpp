@@ -95,7 +95,9 @@ if has_config("tests") then
         end
 
         if os.isdir(rapidcheck_dir) and os.isfile(rapidcheck_lib) then
-            add_includedirs(path.join(rapidcheck_dir, "include"))
+            -- Treat rapidcheck as a system include so its headers stay out of
+            -- our -Werror/-Wconversion scope.
+            add_sysincludedirs(path.join(rapidcheck_dir, "include"))
             add_linkdirs(rapidcheck_lib_dir)
             add_links("rapidcheck")
             add_defines("RAPIDCHECK_H")
