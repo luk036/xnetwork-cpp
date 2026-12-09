@@ -144,8 +144,8 @@ namespace detail {
     inline auto reconstruct_path(const std::vector<int>& prev, int src,
                                  int dst) -> std::vector<int> {
         if (src == dst) return std::vector<int>{src};
-        if (dst < 0 || static_cast<size_t>(dst) >= prev.size() ||
-            prev[static_cast<size_t>(dst)] == -1) {
+        if (dst < 0 || static_cast<size_t>(dst) >= prev.size()
+            || prev[static_cast<size_t>(dst)] == -1) {
             return {};
         }
         std::vector<int> path;
@@ -311,13 +311,12 @@ namespace detail {
         // Walk each matched-pair path in the dual to find primal edges to exclude
         std::set<std::pair<node_t, node_t>> excluded;
         for (const auto& [u_face, v_face] : matching) {
-            if (!is_odd[static_cast<size_t>(u_face)] ||
-                !is_odd[static_cast<size_t>(v_face)]) {
+            if (!is_odd[static_cast<size_t>(u_face)] || !is_odd[static_cast<size_t>(v_face)]) {
                 continue;
             }
 
-            const auto path =
-                reconstruct_path(prev_mat[static_cast<size_t>(u_face)], u_face, v_face);
+            const auto path
+                = reconstruct_path(prev_mat[static_cast<size_t>(u_face)], u_face, v_face);
             for (size_t k = 0; k + 1 < path.size(); ++k) {
                 int a = path[k];
                 int b = path[k + 1];
