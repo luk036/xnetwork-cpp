@@ -31,10 +31,10 @@ if is_plat("linux") or is_plat("macosx") then
         add_cxflags("-Wconversion", {force = true})
         add_syslinks("pthread")
     end
+    add_cxflags("-Wno-unused-command-line-argument", {force = true})
     -- Check if we're on Termux/Android
     local termux_prefix = os.getenv("PREFIX")
     if termux_prefix then
-        add_cxflags("-Wno-unused-command-line-argument", {force = true})
         add_sysincludedirs(termux_prefix .. "/include/c++/v1", {public = true})
     end
 elseif is_plat("windows") then
